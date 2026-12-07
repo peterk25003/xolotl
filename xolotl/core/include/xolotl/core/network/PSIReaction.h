@@ -38,9 +38,9 @@ public:
 	KOKKOS_INLINE_FUNCTION
 	PSIProductionReaction(ReactionDataRef reactionData,
 		const ClusterData& clusterData, IndexType reactionId,
-		IndexType cluster0, IndexType cluster1,
+		IndexType cluster0, IndexType cluster1, IndexType gridIndex,
 		IndexType cluster2 = Superclass::invalidIndex,
-		IndexType cluster3 = Superclass::invalidIndex, IndexType gridIndex)
+		IndexType cluster3 = Superclass::invalidIndex)
 	{
 		this->_clusterData = &clusterData;
 		this->_reactionId = reactionId;
