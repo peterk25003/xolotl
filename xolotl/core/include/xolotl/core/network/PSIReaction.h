@@ -40,7 +40,7 @@ public:
 		const ClusterData& clusterData, IndexType reactionId,
 		IndexType cluster0, IndexType cluster1,
 		IndexType cluster2 = Superclass::invalidIndex,
-		IndexType cluster3 = Superclass::invalidIndex)
+		IndexType cluster3 = Superclass::invalidIndex, IndexType gridIndex)
 	{
 		this->_clusterData = &clusterData;
 		this->_reactionId = reactionId;
@@ -53,13 +53,13 @@ public:
 
 		auto numClusters = clusterData.numClusters;
 		// Check if the single size is involved
-		if (cluster0 >= numClusters)
+		if (cluster0 >= numClusters and gridIndex >= 219)
 			isLargeBubbleReaction = true;
-		if (cluster1 >= numClusters)
+		if (cluster1 >= numClusters and gridIndex >= 219)
 			isLargeBubbleReaction = true;
-		if (cluster2 != Superclass::invalidIndex and cluster2 >= numClusters)
+		if (cluster2 != Superclass::invalidIndex and cluster2 >= numClusters and gridIndex >= 219)
 			isLargeBubbleReaction = true;
-		if (cluster3 != Superclass::invalidIndex and cluster3 >= numClusters)
+		if (cluster3 != Superclass::invalidIndex and cluster3 >= numClusters and gridIndex >= 219)
 			isLargeBubbleReaction = true;
 
 		// static
