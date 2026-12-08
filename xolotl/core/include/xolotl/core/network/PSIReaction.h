@@ -132,9 +132,9 @@ public:
 
 	KOKKOS_INLINE_FUNCTION
 	PSIProductionReaction(ReactionDataRef reactionData,
-		const ClusterData& clusterData, IndexType reactionId,
+		const ClusterData& clusterData, IndexType reactionId, IndexType gridIndex,
 		const detail::ClusterSet& clusterSet) :
-		PSIProductionReaction(reactionData, clusterData, reactionId,
+		PSIProductionReaction(reactionData, clusterData, reactionId, gridIndex,
 			clusterSet.cluster0, clusterSet.cluster1, clusterSet.cluster2,
 			clusterSet.cluster3)
 	{
