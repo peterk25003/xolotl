@@ -1114,12 +1114,13 @@ PSITransformReaction<TSpeciesEnum>::computePartialDerivatives(
 	auto bC = concentrations(ssbmId);
 	auto depth = this->_clusterData->getDepth();
 	auto f = this->_clusterData->getFBursting();
-	
+	// Adjust sigmoid sharpness here
+		double s = 2.0
 	// Compute the terms depending on average V
 		double radius = this->_clusterData->bubbleAvRad();
 		double rdV = this->_clusterData->bubbleAvRaddV();
-		double z = (2.0 * depth * radius)/(depth - 1.0);
-		double zdV = rdV * ((2.0 * depth)/(depth - 1.0));
+		double z = (s * radius ) * (depth / radius - 1.0);
+		double zdV = rdV * -s;
 		double g = 1 / (1.0 + exp(-z));
 		double gdV = zdV * g * (1.0 - g);
 		// Following f1* = g*bC
