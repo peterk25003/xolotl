@@ -1119,9 +1119,9 @@ PSITransformReaction<TSpeciesEnum>::computePartialDerivatives(
 	// Compute the terms depending on average V
 		double radius = this->_clusterData->bubbleAvRad();
 		double rdV = this->_clusterData->bubbleAvRaddV();
-		double z = (s * radius ) * (depth / radius - 1.0);
-		double zdV = rdV * -s;
-		double g = 1 / (1.0 + exp(-z));
+		double z = (s * depth ) * (radius / depth - 1.0);
+		double zdV = rdV * s;
+		double g = 1.0 / (1.0 + exp(-z));
 		double gdV = zdV * g * (1.0 - g);
 		// Following f1* = g*bC
 		double f1dV = gdV;
