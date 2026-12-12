@@ -713,9 +713,6 @@ PSIReactionGenerator<TSpeciesEnum>::operator()(
 				if (lo1.isOnAxis(Species::I) || lo2.isOnAxis(Species::I)) {
 					continue;
 				}
-				if (lo1.isOnAxis(Species::V) && lo2.isOnAxis(Species::V)) {
-					continue;
-				}
 				this->addDissociationReaction(tag, {k, i, j});
 			}
 		}
