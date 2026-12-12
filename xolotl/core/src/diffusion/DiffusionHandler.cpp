@@ -46,9 +46,11 @@ DiffusionHandler::initialize(
 		// Don't do anything if the diffusion factor is 0.0
 		if (util::equal(diffFactor, 0.0) || migration > migrationThreshold)
 			continue;
+		
 		// Don't do anything if cluster is V1
-		if (util::equal(diffFactor, 1.8e12))
-			continue;
+		//if (util::equal(diffFactor, 1.8e12))
+		//	continue;
+
 		// Note that cluster is diffusing.
 		diffusingClusters.emplace_back(i);
 
