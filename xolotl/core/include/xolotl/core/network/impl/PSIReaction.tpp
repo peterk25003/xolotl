@@ -1056,7 +1056,7 @@ PSITransformReaction<TSpeciesEnum>::getAppliedRate(IndexType gridIndex) const
 	auto f = this->_clusterData->getFBursting();
 
 	// TODO: change rate
-	return f * util::computeSigmoid(radius, depth, 1.0);
+	return f * util::computeSigmoid(radius, depth, 2.0);
 }
 
 template <typename TSpeciesEnum>
@@ -1110,24 +1110,25 @@ PSITransformReaction<TSpeciesEnum>::computePartialDerivatives(
 			concentrations, values, gridIndex);
 	}
 	auto ssbmId = this->_product;
-	auto rate = this->getAppliedRate(gridIndex);
+	// auto rate = this->getAppliedRate(gridIndex);
 	auto bC = concentrations(ssbmId);
 	auto depth = this->_clusterData->getDepth();
 	auto f = this->_clusterData->getFBursting();
+	auto avV = (bC > 0.0) ? concentrations(ssbmId + 2) / bC : 0;
 	// Adjust sigmoid sharpness here
-		double s = 1.0;
+		constexpr double s = 2.0;
 	// Compute the terms depending on average V
 		double radius = this->_clusterData->bubbleAvRad();
 		double rdV = this->_clusterData->bubbleAvRaddV();
-		double z = (s * depth ) * (radius / depth - 1.0);
+		double z = s * (radius - depth);
 		double zdV = rdV * s;
 		double g = 1.0 / (1.0 + exp(-z));
 		double gdV = zdV * g * (1.0 - g);
+
 		// Following f1* = g*bC
-		double f1dV = gdV;
-		double fdHCb = 0.0;
-		double fdVCb = this->_coefs(0, 0, 0, 0) * f1dV;
-		double fdCb = this->_coefs(0, 0, 0, 0) * g;
+		constexpr double fdHCb = 0.0;
+		double fdCb = this->_coefs(0, 0, 0, 0) * (g - gdV * avV);
+		double fdVCb = this->_coefs(0, 0, 0, 0) * gdV;
 
 		
 	Kokkos::atomic_sub(&values(this->_connEntries[1][2][0][0]), f * fdCb);
