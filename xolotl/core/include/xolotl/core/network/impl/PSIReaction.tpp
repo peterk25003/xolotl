@@ -1056,7 +1056,7 @@ PSITransformReaction<TSpeciesEnum>::getAppliedRate(IndexType gridIndex) const
 	auto f = this->_clusterData->getFBursting();
 
 	// TODO: change rate
-	return f * util::computeSigmoid(radius, depth, 2.0);
+	return f * util::computeSigmoid(radius, depth, 0.5);
 }
 
 template <typename TSpeciesEnum>
@@ -1116,7 +1116,7 @@ PSITransformReaction<TSpeciesEnum>::computePartialDerivatives(
 	auto f = this->_clusterData->getFBursting();
 	auto avV = (bC > 0.0) ? concentrations(ssbmId + 2) / bC : 0;
 	// Adjust sigmoid sharpness here
-		constexpr double s = 2.0;
+		constexpr double s = 0.5;
 	// Compute the terms depending on average V
 		double radius = this->_clusterData->bubbleAvRad();
 		double rdV = this->_clusterData->bubbleAvRaddV();
