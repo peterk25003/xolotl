@@ -685,7 +685,7 @@ PSIClusterGenerator<TSpeciesEnum>::getDiffusionFactor(
 	constexpr Kokkos::Array<double, 8> heDiffusion = {
 		0.0, 2.9e+10, 3.2e+10, 2.3e+10, 1.7e+10, 5.0e+09, 1.0e+09, 5.0e+08};
 	// The diffusion factor for a single deuterium.
-	constexpr double dOneDiffusionFactor = 2.83e+11;
+	constexpr double dOneDiffusionFactor = 3.42e+9;
 	// The diffusion factor for a single tritium.
 	constexpr double tOneDiffusionFactor = 2.31e+11;
 	// The diffusion factor for a single vacancy in nm^2/s
