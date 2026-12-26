@@ -344,9 +344,9 @@ PetscSolver1DHandler::initializeConcentration(
 		//	}
 
 			//Set 1 nm grain boundaries
-				if (i >= 10 and not hasConcentrations and
+				if (i >= 84 and not hasConcentrations and
 					i < nX - rightOffset) { 
-					concOffset[6] = 1.15e-8;
+					concOffset[6] = 9.17e-14;
 			}
 		}
 
