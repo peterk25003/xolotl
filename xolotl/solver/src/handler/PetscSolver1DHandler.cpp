@@ -343,10 +343,10 @@ PetscSolver1DHandler::initializeConcentration(
 				}
 			}
 
-			//Set 1 appm of 50V voids below 10 microns
-				if (i >= 219 and not hasConcentrations and
+			//Set 1 nm grain boundaries
+				if (i >= 10 and not hasConcentrations and
 					i < nX - rightOffset) { 
-					concOffset[55] = 6.317e-5;
+					concOffset[6] = 1.15e-8;
 			}
 		}
 
