@@ -336,12 +336,12 @@ PetscSolver1DHandler::initializeConcentration(
 
 
 		// Initialize the option specified concentration up to 10 microns
-			if (i >= leftOffset and not hasConcentrations and
-				i < 219) {
-				for (auto pair : initialConc) {
-					concOffset[pair.first] = pair.second;
-				}
-			}
+		//	if (i >= leftOffset and not hasConcentrations and
+		//		i < 219) {
+		//		for (auto pair : initialConc) {
+		//			concOffset[pair.first] = pair.second;
+		//		}
+		//	}
 
 			//Set 1 nm grain boundaries
 				if (i >= 10 and not hasConcentrations and
